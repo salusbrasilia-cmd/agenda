@@ -1,5 +1,5 @@
 // Guarda o aplicativo no aparelho para abrir sem internet. A lista e a versão são preenchidas por scripts/montar_app.py.
-const V='agenda-equipe-337d2dc502e9',F=["./","agenda-f6973116357b.bin","manifest.webmanifest","icone-180.png","icone-192.png","icone-512.png"];
+const V='agenda-equipe-4105d4326ef2',F=["./","agenda-baa6a38b0d4a.bin","manifest.webmanifest","icone-180.png","icone-192.png","icone-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('agenda-equipe-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
